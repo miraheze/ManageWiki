@@ -164,7 +164,7 @@
 	"managewiki-permissions-create-header": "建立新的使用者群組",
 	"managewiki-permissions-create-info": "使用以下欄位來建立在此 wiki 的新使用者群組。",
 	"managewiki-permissions-create-submit": "建立群組",
-	"managewiki-permissions-group": "以下您可允許此使用者群組能如何來指派/取消指派其他使用者群組。",
+	"managewiki-permissions-group": "以下您可定義此使用者群組的成員能如何指派/取消指派其他的使用者群組。",
 	"managewiki-permissions-group-conflict": "您輸入的群組名稱已存在。請輸入其他名稱並重試。",
 	"managewiki-permissions-group-disallowed": "您輸入的群組名稱不被允許。請輸入其他名稱並重試。",
 	"managewiki-permissions-group-invalid": "您輸入的群組名稱無效。群組名稱必須遵循有效的標題格式規則。",
