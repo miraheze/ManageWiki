@@ -162,7 +162,7 @@
 	"managewiki-permissions-create-header": "Een nieuwe gebruikersgroep aanmaken",
 	"managewiki-permissions-create-info": "Gebruik het onderstaande veld om een nieuwe gebruikersgroep op deze wiki aan te maken.",
 	"managewiki-permissions-create-submit": "Groep aanmaken",
-	"managewiki-permissions-group": "Hieronder stelt u in hoe deze gebruikersgroep andere gebruikersgroepen mag toewijzen/intrekken.",
+	"managewiki-permissions-group": "Hieronder stelt u in hoe leden van deze gebruikersgroep andere gebruikersgroepen mogen toewijzen of intrekken.",
 	"managewiki-permissions-group-conflict": "De groepsnaam die u hebt ingevoerd, bestaat al. Voer een andere naam in en probeer het opnieuw.",
 	"managewiki-permissions-group-disallowed": "De groep die u probeerde aan te maken is niet toegestaan. Kies een andere naam en probeer het opnieuw.",
 	"managewiki-permissions-group-invalid": "De ingevoerde groepsnaam is ongeldig. Groepsnamen moeten voldoen aan de geldige regels voor titelopmaak.",

@@ -156,7 +156,7 @@
 	"managewiki-permissions-create-header": "Crear un novo grupo de usuarios",
 	"managewiki-permissions-create-info": "Utiliza o campo de embaixo para creares un grupo de usuarios novo neste wiki.",
 	"managewiki-permissions-create-submit": "Crear o grupo",
-	"managewiki-permissions-group": "A continuación podes autorizar o xeito de que este grupo de usuarios poida asignar/retirar outros grupos de usuarios.",
+	"managewiki-permissions-group": "A continuación podes definir como poden asignar ou retirar outros grupos de usuarios os membros deste grupo de usuarios.",
 	"managewiki-permissions-group-conflict": "O nome de grupo que introduciches xa existe. Introduce un nome diferente e inténtao de novo.",
 	"managewiki-permissions-group-disallowed": "O nome de grupo que introduciches non está permitido. Introduce un nome diferente e inténtao de novo.",
 	"managewiki-permissions-group-invalid": "O nome de grupo que introduciches non é válido. Os nomes de grupo deben seguir unhas normas de formato de título.",
