@@ -67,10 +67,7 @@ class WikiReopener {
 			->from( 'cw_wikis' )
 			->where( [ 'wiki_dbname' => $dbname ] )
 			->caller( __METHOD__ );
-		$wiki = $wikiQuery
-				->select( [ 'wiki_closed', 'wiki_closed_reason', 'wiki_locked' ] )
-				->forUpdate()
-				->fetchRow();
+		$wiki = $wikiQuery->select( [ 'wiki_dbname', 'wiki_private' ] )->fetchRow();
 		if ( $wiki === false ) {
 			return Status::newFatal( 'managewiki-error-missingwiki', $dbname );
 		}
