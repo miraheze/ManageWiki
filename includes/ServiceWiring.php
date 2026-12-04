@@ -214,6 +214,7 @@ return [
 			$services->getActorStoreFactory(),
 			$services->getCentralIdLookup(),
 			$services->getUserGroupManagerFactory(),
+			$services->getUserRegistrationLookup(),
 			$services->get( 'ManageWikiModuleFactory' ),
 			new ServiceOptions(
 				WikiReopener::CONSTRUCTOR_OPTIONS,

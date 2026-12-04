@@ -11,6 +11,7 @@ use MediaWiki\User\ActorStoreFactory;
 use MediaWiki\User\CentralId\CentralIdLookup;
 use MediaWiki\User\User;
 use MediaWiki\User\UserGroupManagerFactory;
+use MediaWiki\User\UserRegistrationLookup;
 use Miraheze\CreateWiki\Hooks\CreateWikiHookRunner;
 use Miraheze\CreateWiki\Services\CreateWikiDataStore;
 use Miraheze\ManageWiki\ConfigNames;
@@ -18,7 +19,9 @@ use Miraheze\ManageWiki\Helpers\Factories\ModuleFactory;
 use Miraheze\ManageWiki\Helpers\Utils\DatabaseUtils;
 use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
+use const TS_MW;
 use function in_array;
+use function is_string;
 use function mb_strtolower;
 use function rawurlencode;
 use function strtotime;
@@ -35,6 +38,7 @@ class WikiReopener {
 		private readonly ActorStoreFactory $actorStoreFactory,
 		private readonly CentralIdLookup $centralIdLookup,
 		private readonly UserGroupManagerFactory $userGroupManagerFactory,
+		private readonly UserRegistrationLookup $userRegistrationLookup,
 		private readonly ModuleFactory $moduleFactory,
 		private readonly ServiceOptions $options,
 		private readonly ?CreateWikiDataStore $createWikiDataStore,
@@ -50,8 +54,10 @@ class WikiReopener {
 			return Status::newFatal( 'disabledspecialpage-disabled' );
 		}
 
-		$registration = $performer->getRegistration();
-		if ( $registration && $registration > ConvertibleTimestamp::convert( TS_MW, strtotime( '-2 months' ) ) ) {
+		$registration = $this->userRegistrationLookup->getRegistration( $performer );
+		if ( is_string( $registration ) &&
+			$registration > ConvertibleTimestamp::convert( TS_MW, strtotime( '-2 months' ) )
+		) {
 			return Status::newFatal( 'managewiki-reopenwiki-accounttooyoung' );
 		}
 

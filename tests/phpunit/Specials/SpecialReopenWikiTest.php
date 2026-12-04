@@ -19,6 +19,8 @@ use Miraheze\CreateWiki\Services\CreateWikiDataStore;
 use Miraheze\ManageWiki\ConfigNames;
 use Miraheze\ManageWiki\Helpers\WikiReopener;
 use stdClass;
+use const CACHE_HASH;
+use function strtotime;
 
 /**
  * @covers \Miraheze\ManageWiki\Specials\SpecialReopenWiki
@@ -37,9 +39,9 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 		$this->setMainCache( CACHE_HASH );
 		$this->overrideConfigValues( [
 			ConfigNames::EnableReopenWiki => true,
-			ConfigNames::ReopenableClosedReasons => [ 'bureaucrat' ],
+			ConfigNames::ReopenableClosedReasons => [ 'inactivity' ],
 		] );
-		$this->insertWiki( self::TARGET_WIKI, private: false );
+		$this->insertWiki( self::TARGET_WIKI, private: false, reason: 'inactivity' );
 	}
 
 	protected function newSpecialPage(): SpecialPage {
@@ -49,7 +51,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	public function testReopensClosedWikiOnce(): void {
-		$this->mockTargetWikiAccount( [], attached: true );
+		$this->mockTargetWikiAccount( [], attached: true, dbname: self::TARGET_WIKI );
 		$user = $this->getTestUser()->getUser();
 		$this->setRegistration( $user, '20200101000000' );
 		$form = [ 'wpdbname' => ' REOPENTESTWIKI ' ];
@@ -67,9 +69,9 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	public function testRequiresAccountOfMinimumAge(): void {
-		$this->mockTargetWikiAccount( [], attached: true );
+		$this->mockTargetWikiAccount( [], attached: true, dbname: self::TARGET_WIKI );
 		$user = $this->getTestUser()->getUser();
-		$this->setRegistration( $user, wfTimestamp( TS_MW, strtotime( '-1 month' ) ) );
+		$this->setRegistration( $user, (string)strtotime( '-1 month' ) );
 
 		[ $html ] = $this->executeSpecialPage( '', new FauxRequest( [ 'wpdbname' => self::TARGET_WIKI ], true ),
 			'qqx', $user );
@@ -80,11 +82,11 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	public function testLimitsReopeningsPerUser(): void {
-		$this->mockTargetWikiAccount( [], attached: true );
+		$this->mockTargetWikiAccount( [], attached: true, dbname: self::TARGET_WIKI );
 		$user = $this->getTestUser()->getUser();
 		$this->setRegistration( $user, '20200101000000' );
 		foreach ( [ 'reopentestwiki2', 'reopentestwiki3', 'reopentestwiki4' ] as $dbname ) {
-			$this->insertWiki( $dbname, private: false );
+			$this->insertWiki( $dbname, private: false, reason: 'inactivity' );
 		}
 
 		foreach ( [ self::TARGET_WIKI, 'reopentestwiki2', 'reopentestwiki3' ] as $dbname ) {
@@ -101,7 +103,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 
 	/** @dataProvider provideUnauthorizedTargetWikiAccounts */
 	public function testPrivateWikiRequiresRightAndAccountAttachmentOnTargetWiki( array $groups, bool $attached ): void {
-		$this->insertWiki( 'reopenprivatewiki', private: true );
+		$this->insertWiki( 'reopenprivatewiki', private: true, reason: 'inactivity' );
 		$this->mockTargetWikiAccount( $groups, $attached, 'reopenprivatewiki' );
 		$user = $this->getTestUser()->getUser();
 		$this->setRegistration( $user, '20200101000000' );
@@ -115,12 +117,12 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	public static function provideUnauthorizedTargetWikiAccounts(): iterable {
-		yield 'bureaucrat without the right' => [ [ 'bureaucrat' ], true ];
+		yield 'inactivity without the right' => [ [ 'inactivity' ], true ];
 		yield 'same name without attachment' => [ [ 'sysop' ], false ];
 	}
 
 	public function testReadRightOnTargetWikiPermitsReopeningPrivateWiki(): void {
-		$this->insertWiki( 'reopenprivatewiki', private: true );
+		$this->insertWiki( 'reopenprivatewiki', private: true, reason: 'inactivity' );
 		$this->mockTargetWikiAccount( [ 'sysop' ], attached: true, dbname: 'reopenprivatewiki' );
 		$user = $this->getTestUser()->getUser();
 		$this->setRegistration( $user, '20200101000000' );
@@ -135,7 +137,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	public function testOnlyReopensWikiClosedForConfiguredReason(): void {
-		$this->mockTargetWikiAccount( [], attached: true );
+		$this->mockTargetWikiAccount( [], attached: true, dbname: self::TARGET_WIKI );
 		$this->insertWiki( 'reopenotherwiki', private: false, reason: 'inactivity' );
 		$user = $this->getTestUser()->getUser();
 		$this->setRegistration( $user, '20200101000000' );
@@ -148,7 +150,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 		$this->assertSame( 0, $this->countReopenLogs() );
 	}
 
-	private function insertWiki( string $dbname, bool $private, string $reason = 'bureaucrat' ): void {
+	private function insertWiki( string $dbname, bool $private, string $reason ): void {
 		$this->getDb()->newInsertQueryBuilder()
 			->insertInto( 'cw_wikis' )
 			->row( [
@@ -177,7 +179,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	/** @param list<string> $groups */
-	private function mockTargetWikiAccount( array $groups, bool $attached, string $dbname = self::TARGET_WIKI ): void {
+	private function mockTargetWikiAccount( array $groups, bool $attached, string $dbname ): void {
 		$centralIdLookup = $this->createMock( CentralIdLookup::class );
 		$centralIdLookup->method( 'isAttached' )->willReturnCallback(
 			static fn ( UserIdentity $user, string|false $wikiId ): bool =>
@@ -201,6 +203,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 			$actorStoreFactory,
 			$centralIdLookup,
 			$groupManagerFactory,
+			$services->getUserRegistrationLookup(),
 			$services->get( 'ManageWikiModuleFactory' ),
 			new ServiceOptions(
 				WikiReopener::CONSTRUCTOR_OPTIONS,
