@@ -100,7 +100,10 @@ class WikiReopener {
 			->execute();
 
 		if ( $dbw->affectedRows() === 0 ) {
-			$wiki = $wikiQuery->select( [ 'wiki_closed', 'wiki_closed_reason', 'wiki_locked' ] )->forUpdate()->fetchRow();
+			$wiki = $wikiQuery
+				->select( [ 'wiki_closed', 'wiki_closed_reason', 'wiki_locked' ] )
+				->forUpdate()
+				->fetchRow();
 			return match ( true ) {
 				$wiki === false => Status::newFatal( 'managewiki-error-missingwiki', $dbname ),
 				(bool)$wiki->wiki_locked => Status::newFatal( 'managewiki-mwlocked' ),
