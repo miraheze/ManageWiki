@@ -8,6 +8,9 @@
 		],
 		"ManageWikiDefaults": [
 			"ManageWikiDefaults"
+		],
+		"ReopenWiki": [
+			"ReopenWiki"
 		]
 	}
 }
