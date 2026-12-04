@@ -102,7 +102,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 	}
 
 	/** @dataProvider provideUnauthorizedTargetWikiAccounts */
-	public function testPrivateWikiRequiresRightAndAccountAttachmentOnTargetWiki( array $groups, bool $attached ): void {
+	public function testPrivateWikiRequiresReadRightOnTargetWiki( array $groups, bool $attached ): void {
 		$this->insertWiki( 'reopenprivatewiki', private: true, reason: 'inactivity' );
 		$this->mockTargetWikiAccount( $groups, $attached, 'reopenprivatewiki' );
 		$user = $this->getTestUser()->getUser();
