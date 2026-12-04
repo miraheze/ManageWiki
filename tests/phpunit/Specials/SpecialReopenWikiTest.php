@@ -19,8 +19,8 @@ use Miraheze\CreateWiki\Services\CreateWikiDataStore;
 use Miraheze\ManageWiki\ConfigNames;
 use Miraheze\ManageWiki\Helpers\WikiReopener;
 use stdClass;
-use const CACHE_HASH;
 use function strtotime;
+use const CACHE_HASH;
 
 /**
  * @covers \Miraheze\ManageWiki\Specials\SpecialReopenWiki

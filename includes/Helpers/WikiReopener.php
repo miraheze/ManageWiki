@@ -19,13 +19,13 @@ use Miraheze\ManageWiki\Helpers\Factories\ModuleFactory;
 use Miraheze\ManageWiki\Helpers\Utils\DatabaseUtils;
 use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
-use const TS_MW;
 use function in_array;
 use function is_string;
 use function mb_strtolower;
 use function rawurlencode;
 use function strtotime;
 use function trim;
+use const TS_MW;
 
 class WikiReopener {
 
