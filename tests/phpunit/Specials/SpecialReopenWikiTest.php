@@ -138,7 +138,7 @@ class SpecialReopenWikiTest extends SpecialPageTestBase {
 
 	public function testOnlyReopensWikiClosedForConfiguredReason(): void {
 		$this->mockTargetWikiAccount( [], attached: true, dbname: self::TARGET_WIKI );
-		$this->insertWiki( 'reopenotherwiki', private: false, reason: 'inactivity' );
+		$this->insertWiki( 'reopenotherwiki', private: false, reason: 'bureaucrat' );
 		$user = $this->getTestUser()->getUser();
 		$this->setRegistration( $user, '20200101000000' );
 
