@@ -166,7 +166,7 @@
 	"managewiki-permissions-create-header": "새 사용자 그룹 만들기",
 	"managewiki-permissions-create-info": "아래 입력란을 이용하여 이 위키에 새 사용자 그룹을 생성합니다.",
 	"managewiki-permissions-create-submit": "그룹 만들기",
-	"managewiki-permissions-group": "아래에서 이 사용자 그룹이 다른 사용자 그룹을 할당/할당 해제하는 방법을 설정할 수 있습니다.",
+	"managewiki-permissions-group": "아래에서 이 사용자 그룹의 구성원들이 다른 사용자 그룹을 할당 또는 할당 해제하는 방법을 정의할 수 있습니다.",
 	"managewiki-permissions-group-conflict": "입력한 그룹 이름이 이미 존재합니다. 다른 이름을 입력하고 다시 시도해 주세요.",
 	"managewiki-permissions-group-disallowed": "입력한 그룹 이름은 허용되지 않습니다. 다른 이름을 입력하고 다시 시도해 주세요.",
 	"managewiki-permissions-group-invalid": "입력한 그룹 이름이 유효하지 않습니다. 그룹 이름은 유효한 제목 형식 규칙을 따라야 합니다.",
