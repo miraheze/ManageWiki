@@ -97,6 +97,9 @@
 				"rights",
 				"rights-reset"
 			],
+			"reopen": [
+				"reopen"
+			],
 			"settings": [
 				"settings",
 				"settings-reset"
@@ -134,6 +137,14 @@
 				"ManageWikiDefaultPermissions",
 				"ManageWikiFormFactory",
 				"ManageWikiModuleFactory"
+			]
+		},
+		"ReopenWiki": {
+			"class": "Miraheze\\ManageWiki\\Specials\\SpecialReopenWiki",
+			"services": [
+				"ManageWikiDatabaseUtils",
+				"ExtensionRegistry",
+				"ManageWikiWikiReopener"
 			]
 		}
 	},
@@ -257,6 +268,10 @@
 			"description": "Index from $wgObjectCaches. If set, this will be used instead of $wgMainCacheType for ManageWiki cache.",
 			"value": null
 		},
+		"ManageWikiEnableReopenWiki": {
+			"description": "Whether to allow users to reopen a closed wiki from Special:ReopenWiki on the central wiki. Requires CreateWiki.",
+			"value": false
+		},
 		"ManageWikiExtensions": {
 			"description": "Array. An array of extensions enabled within the wiki farm.",
 			"value": []
@@ -342,6 +357,10 @@
 				"bureaucrat"
 			]
 		},
+		"ManageWikiReopenableClosedReasons": {
+			"description": "Array. The closed reasons (values from $wgCreateWikiClosedReasons) for which a wiki can be reopened from Special:ReopenWiki. If empty, no wiki can be reopened.",
+			"value": []
+		},
 		"ManageWikiServers": {
 			"description": "Array. An array of servers that serve MediaWiki that will have the ManageWiki cache regenerated on update.",
 			"value": []
@@ -364,6 +383,14 @@
 	},
 	"DefaultUserOptions": {
 		"managewikisidebar": 0
+	},
+	"RateLimits": {
+		"reopenwiki": {
+			"user": [
+				3,
+				15552000
+			]
+		}
 	},
 	"ServiceWiringFiles": [
 		"includes/ServiceWiring.php"

@@ -26,6 +26,7 @@ use Miraheze\ManageWiki\Helpers\PermissionsModule;
 use Miraheze\ManageWiki\Helpers\SettingsModule;
 use Miraheze\ManageWiki\Helpers\TypesBuilder;
 use Miraheze\ManageWiki\Helpers\Utils\DatabaseUtils;
+use Miraheze\ManageWiki\Helpers\WikiReopener;
 use Miraheze\ManageWiki\Hooks\HookRunner;
 use Psr\Log\LoggerInterface;
 
@@ -205,6 +206,22 @@ return [
 				TypesBuilder::CONSTRUCTOR_OPTIONS,
 				$services->get( 'ManageWikiConfig' )
 			)
+		);
+	},
+	'ManageWikiWikiReopener' => static function ( MediaWikiServices $services ): WikiReopener {
+		return new WikiReopener(
+			$services->get( 'ManageWikiDatabaseUtils' ),
+			$services->getActorStoreFactory(),
+			$services->getCentralIdLookup(),
+			$services->getUserGroupManagerFactory(),
+			$services->getUserRegistrationLookup(),
+			$services->get( 'ManageWikiModuleFactory' ),
+			new ServiceOptions(
+				WikiReopener::CONSTRUCTOR_OPTIONS,
+				$services->get( 'ManageWikiConfig' )
+			),
+			$services->hasService( 'CreateWikiDataStore' ) ? $services->get( 'CreateWikiDataStore' ) : null,
+			$services->hasService( 'CreateWikiHookRunner' ) ? $services->get( 'CreateWikiHookRunner' ) : null
 		);
 	},
 ];

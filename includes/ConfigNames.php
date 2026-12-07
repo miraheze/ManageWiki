@@ -13,6 +13,8 @@ class ConfigNames {
 
 	public const string CacheType = 'ManageWikiCacheType';
 
+	public const string EnableReopenWiki = 'ManageWikiEnableReopenWiki';
+
 	public const string Extensions = 'ManageWikiExtensions';
 
 	public const string ExtensionsDefault = 'ManageWikiExtensionsDefault';
@@ -46,6 +48,8 @@ class ConfigNames {
 	public const string PermissionsDisallowedRights = 'ManageWikiPermissionsDisallowedRights';
 
 	public const string PermissionsPermanentGroups = 'ManageWikiPermissionsPermanentGroups';
+
+	public const string ReopenableClosedReasons = 'ManageWikiReopenableClosedReasons';
 
 	public const string Servers = 'ManageWikiServers';
 
