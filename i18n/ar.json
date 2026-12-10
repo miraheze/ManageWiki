@@ -107,7 +107,7 @@
 	"managewiki-permissions-autopromote-once": "ترقية المستخدم مرة واحدة فقط",
 	"managewiki-permissions-create": "اسم المجموعة الجديدة",
 	"managewiki-permissions-create-submit": "إنشاء مجموعة",
-	"managewiki-permissions-group": "يمكنك أدناه السماح لكيفية تعيين/إلغاء تعيين  مجموعة المستخدمين هذه لمجموعات المستخدمين الأخرى.",
+	"managewiki-permissions-group": "يمكنك أدناه تحديد كيفية قيام أعضاء مجموعة المستخدمين هذه بتعيين أو إلغاء تعيين مجموعات مستخدمين أخرى.",
 	"managewiki-permissions-removeall": "يمكن الإزالة من الآخرين",
 	"managewiki-permissions-removeself": "يمكن الإزالة من النفس",
 	"managewiki-permissions-select": "حدد مجموعة",
