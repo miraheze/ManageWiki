@@ -30,7 +30,8 @@ class PopulateWikiSettings extends Maintenance {
 		$this->addOption( 'sourcelist', 'File in format of "wikidb|value" for the setting above.', false, true );
 		$this->addOption(
 			'value',
-			'Set the setting to this value on all wikis. Requires --all-wikis and --execute.',
+			'Set the setting to this value on the local wiki, or on all wikis with --all-wikis. ' .
+				'Requires --execute.',
 			false, true
 		);
 		$this->addOption(
@@ -39,7 +40,7 @@ class PopulateWikiSettings extends Maintenance {
 		);
 		$this->addOption( 'remove', 'Removes setting listed with --setting.' );
 		$this->addOption( 'all-wikis', 'Apply to all wikis. Only valid with --remove or --value.' );
-		$this->addOption( 'execute', 'Confirm execution. Required if using --all-wikis.' );
+		$this->addOption( 'execute', 'Confirm execution. Required if using --all-wikis or --value.' );
 
 		$this->requireExtension( 'ManageWiki' );
 	}
@@ -87,13 +88,18 @@ class PopulateWikiSettings extends Maintenance {
 		$setting = $settings[0];
 
 		if ( $this->hasOption( 'value' ) ) {
-			if ( !$this->hasOption( 'all-wikis' ) || !$this->hasOption( 'execute' ) ) {
-				$this->fatalError( 'You must use --all-wikis and --execute when using --value.', 2 );
+			if ( !$this->hasOption( 'execute' ) ) {
+				$this->fatalError( 'You must use --execute when using --value.', 2 );
 			}
 
-			$value = $this->parseValue( $this->getOption( 'value' ), 'all wikis' );
+			$value = $this->parseValue( $this->getOption( 'value' ), 'local wiki' );
 
-			$dbnames = $this->getConfig()->get( MainConfigNames::LocalDatabases );
+			if ( $this->hasOption( 'all-wikis' ) ) {
+				$dbnames = $this->getConfig()->get( MainConfigNames::LocalDatabases );
+			} else {
+				$dbnames = [ $this->getConfig()->get( MainConfigNames::DBname ) ];
+			}
+
 			foreach ( $dbnames as $dbname ) {
 				$mwSettings = $this->moduleFactory->settings( $dbname );
 				$mwSettings->modify( [ $setting => $value ], default: null );
