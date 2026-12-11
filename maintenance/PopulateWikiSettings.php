@@ -29,12 +29,18 @@ class PopulateWikiSettings extends Maintenance {
 		$this->addOption( 'setting', 'The setting variable minus the $.', true, true, multiOccurrence: true );
 		$this->addOption( 'sourcelist', 'File in format of "wikidb|value" for the setting above.', false, true );
 		$this->addOption(
+			'value',
+			'Set the setting to this value on the local wiki, or on all wikis with --all-wikis. ' .
+				'Requires --execute.',
+			false, true
+		);
+		$this->addOption(
 			'json',
-			'Parse setting values in the file specified by --sourcelist as JSON. Only needed for multi-value settings.'
+			'Parse setting values as JSON. Only needed for multi-value settings.'
 		);
 		$this->addOption( 'remove', 'Removes setting listed with --setting.' );
-		$this->addOption( 'all-wikis', 'Remove this setting from all wikis. Only valid with --remove.' );
-		$this->addOption( 'execute', 'Confirm execution. Required if using --all-wikis.' );
+		$this->addOption( 'all-wikis', 'Apply to all wikis. Only valid with --remove or --value.' );
+		$this->addOption( 'execute', 'Confirm execution. Required if using --all-wikis or --value.' );
 
 		$this->requireExtension( 'ManageWiki' );
 	}
@@ -75,41 +81,45 @@ class PopulateWikiSettings extends Maintenance {
 			return;
 		}
 
-		if ( !$this->hasOption( 'sourcelist' ) ) {
-			$this->fatalError( 'You must provide --sourcelist when not using --remove' );
-		}
-
 		if ( count( $settings ) > 1 ) {
 			$this->fatalError( 'Multiple --setting values are only supported with --remove.' );
 		}
 
 		$setting = $settings[0];
+
+		if ( $this->hasOption( 'value' ) ) {
+			if ( !$this->hasOption( 'execute' ) ) {
+				$this->fatalError( 'You must use --execute when using --value.', 2 );
+			}
+
+			$value = $this->parseValue( $this->getOption( 'value' ), 'local wiki' );
+
+			if ( $this->hasOption( 'all-wikis' ) ) {
+				$dbnames = $this->getConfig()->get( MainConfigNames::LocalDatabases );
+			} else {
+				$dbnames = [ $this->getConfig()->get( MainConfigNames::DBname ) ];
+			}
+
+			foreach ( $dbnames as $dbname ) {
+				$mwSettings = $this->moduleFactory->settings( $dbname );
+				$mwSettings->modify( [ $setting => $value ], default: null );
+				$mwSettings->commit();
+				$this->output( "Set $setting to " . var_export( $value, true ) . " on $dbname\n" );
+			}
+
+			return;
+		}
+
+		if ( !$this->hasOption( 'sourcelist' ) ) {
+			$this->fatalError( 'You must provide --sourcelist or --value when not using --remove' );
+		}
+
 		$settingSource = file( $this->getOption( 'sourcelist' ) );
 		foreach ( $settingSource as $input ) {
 			$wikidb = explode( '|', $input, 2 );
 			[ $dbname, $settingValue ] = array_pad( $wikidb, 2, '' );
 
-			$value = str_replace( "\n", '', $settingValue );
-
-			if ( $this->hasOption( 'json' ) ) {
-				$value = json_decode( $value, true );
-				if ( json_last_error() !== JSON_ERROR_NONE ) {
-					$this->fatalError( "Invalid JSON for $dbname: " . json_last_error_msg() );
-				}
-			} else {
-				if ( $value === 'true' ) {
-					$value = true;
-				}
-
-				if ( $value === 'false' ) {
-					$value = false;
-				}
-
-				if ( is_numeric( $value ) ) {
-					// Handle setting float and integer values
-					$value = str_contains( $value, '.' ) ? (float)$value : (int)$value;
-				}
-			}
+			$value = $this->parseValue( str_replace( "\n", '', $settingValue ), $dbname );
 
 			$mwSettings = $this->moduleFactory->settings( $dbname );
 			$mwSettings->modify( [ $setting => $value ], default: null );
@@ -117,6 +127,31 @@ class PopulateWikiSettings extends Maintenance {
 
 			$this->output( "Set $setting to " . var_export( $value, true ) . " on $dbname\n" );
 		}
+	}
+
+	private function parseValue( string $value, string $context ): mixed {
+		if ( $this->hasOption( 'json' ) ) {
+			$decoded = json_decode( $value, true );
+			if ( json_last_error() !== JSON_ERROR_NONE ) {
+				$this->fatalError( "Invalid JSON for $context: " . json_last_error_msg() );
+			}
+
+			return $decoded;
+		}
+
+		if ( $value === 'true' ) {
+			return true;
+		}
+
+		if ( $value === 'false' ) {
+			return false;
+		}
+
+		if ( is_numeric( $value ) ) {
+			return str_contains( $value, '.' ) ? (float)$value : (int)$value;
+		}
+
+		return $value;
 	}
 }
 
