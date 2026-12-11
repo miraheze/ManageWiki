@@ -28,7 +28,11 @@ class PopulateWikiSettings extends Maintenance {
 
 		$this->addOption( 'setting', 'The setting variable minus the $.', true, true, multiOccurrence: true );
 		$this->addOption( 'sourcelist', 'File in format of "wikidb|value" for the setting above.', false, true );
-		$this->addOption( 'value', 'Set the setting to this value on all wikis. Requires --all-wikis and --execute.', false, true );
+		$this->addOption(
+			'value',
+			'Set the setting to this value on all wikis. Requires --all-wikis and --execute.',
+			false, true
+		);
 		$this->addOption(
 			'json',
 			'Parse setting values as JSON. Only needed for multi-value settings.'
