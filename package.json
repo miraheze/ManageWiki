@@ -15,7 +15,7 @@
 		"eslint-plugin-jsonc": "3.4.2",
 		"grunt-banana-checker": "0.13.0",
 		"stylelint-config-idiomatic-order": "10.0.0",
-		"stylelint-config-wikimedia": "0.20.1"
+		"stylelint-config-wikimedia": "0.21.1"
 	},
 	"peerDependencies": {
 		"postcss-less": "8.1.0"
