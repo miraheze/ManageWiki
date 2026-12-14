@@ -31,7 +31,7 @@
 	"managewiki-error-install": "نصب افزونهٔ $1 با شکست مواجه شد.",
 	"managewiki-label-category": "رده‌بندی",
 	"managewiki-label-closed": "بسته‌شده",
-	"managewiki-label-dbname": "نام پایگاه داده",
+	"managewiki-label-dbname": "نام پایگاه‌داده",
 	"managewiki-label-inactive": "غیرفعال",
 	"managewiki-label-inactive-exempt": "آزادسازی از غیرفعال",
 	"managewiki-label-language": "زبان",
