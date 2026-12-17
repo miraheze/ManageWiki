@@ -119,7 +119,7 @@
 	"managewiki-label-goto": "Special:ManageWiki へ移動",
 	"managewiki-label-inactive": "非アクティブ",
 	"managewiki-label-inactive-exempt": "非活動の免除",
-	"managewiki-label-inactive-exempt-expiry": "今回、非アクティブから除外する理由を選択してください。",
+	"managewiki-label-inactive-exempt-expiry": "今回、非アクティブから除外する期間を選択してください。",
 	"managewiki-label-inactive-exempt-reason": "今回、非アクティブから除外する理由を選択してください。",
 	"managewiki-label-language": "言語",
 	"managewiki-label-lockwiki": "このウィキの設定をロックしますか?",
