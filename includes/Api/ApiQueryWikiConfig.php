@@ -24,6 +24,7 @@ class ApiQueryWikiConfig extends ApiQueryBase {
 		$params = $this->extractRequestParams();
 		$result = $this->getResult();
 		$prop = array_flip( $params['prop'] );
+		$canViewPrivate = $this->getAuthority()->isAllowed( 'managewiki-restricted' );
 
 		$data = [];
 		foreach ( $params['wikis'] as $dbname ) {
@@ -43,6 +44,12 @@ class ApiQueryWikiConfig extends ApiQueryBase {
 				'private' => $mwCore->isPrivate(),
 			];
 
+			if ( $wikiData['private'] && !$canViewPrivate ) {
+				$this->addWarning( [ 'apiwarn-wikiconfig-nopermission', $dbname ] );
+				$data[] = $wikiData;
+				continue;
+			}
+
 			if ( isset( $prop['settings'] ) ) {
 				$mwSettings = $this->moduleFactory->settings( $dbname );
 				$wikiData['settings'] = $mwSettings->listAll();
@@ -61,8 +68,8 @@ class ApiQueryWikiConfig extends ApiQueryBase {
 
 			if ( isset( $prop['permissions'] ) ) {
 				$mwPermissions = $this->moduleFactory->permissions( $dbname );
-				foreach ( $mwPermissions->listAll() as $group => $data ) {
-					$wikiData['permissions'][$group] = $data['permissions'];
+				foreach ( $mwPermissions->listAll() as $group => $groupData ) {
+					$wikiData['permissions'][$group] = $groupData['permissions'];
 				}
 			}
 
