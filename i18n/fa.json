@@ -16,6 +16,7 @@
 	"apiwarn-wikiconfig-wikidoesnotexist": "ویکی «$1» وجود ندارد.",
 	"core-main": "تنظیمات اصلی",
 	"extensions-other": "دیگر",
+	"log-action-filter-managewiki": "نوع کنش:",
 	"logentry-managewiki-delete": "$1 ویکی «$4» را {{GENDER:$2|جذف کرد}}",
 	"logentry-managewiki-delete-group": "$1 گروه «$3» را {{GENDER:$2|حذف کرد}}",
 	"logentry-managewiki-lock": "$1 ویکی «$4» را {{GENDER:$2|قفل کرد}}",
